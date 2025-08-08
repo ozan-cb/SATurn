@@ -1,0 +1,11 @@
+# Build directory
+build/
+
+# VSCode settings
+.vscode/
+
+# Cadical build files
+cadical/build/
+cadical/makefile
+cadical/configure
+cadical/src/makefile
