@@ -1,0 +1,3 @@
+/Users/ozan/workspace/satplan/build/CMakeFiles/satplan.dir
+/Users/ozan/workspace/satplan/build/CMakeFiles/edit_cache.dir
+/Users/ozan/workspace/satplan/build/CMakeFiles/rebuild_cache.dir
