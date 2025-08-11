@@ -2,9 +2,20 @@
 
 This is a C++ implementation of a SATPlan framework for solving planning problems using SAT solvers.
 
+## What is a Planning Problem?
+
+A planning problem involves finding a sequence of actions to achieve a specific goal from an initial state. Think of it as solving a puzzle where you need to figure out the steps to get from where you are to where you want to be.
+
+For example, consider a robot in a house that needs to move a ball from room A to room B. The robot can perform actions like `move` (to change rooms), `pick` (to pick up objects), and `drop` (to put down objects). The planning problem would be to find the sequence of these actions that successfully moves the ball to room B.
+
 ## Overview
 
-SATPlan is a approach to solving planning problems by encoding them as Boolean satisfiability (SAT) problems. This implementation uses the CaDiCaL SAT solver to find solutions to planning problems.
+SATPlan is an approach to solving planning problems by encoding them as Boolean satisfiability (SAT) problems. This implementation uses the CaDiCaL SAT solver to find solutions to planning problems.
+
+The framework works by:
+1. Converting planning problems into SAT problems
+2. Using a SAT solver to find satisfying assignments
+3. Extracting action sequences (plans) from these assignments
 
 ## Features
 
@@ -27,20 +38,108 @@ To build and run the project:
 
 ```bash
 ./build.sh
-./build/satplan
+./build/satplan <pddl_file>
 ```
 
-## Example Problem
+## Example Problem: Gripper Domain
 
-The framework includes a simple blocks world planning problem with two blocks (A and B) and six actions:
-- pick-up-a
-- pick-up-b
-- put-down-a
-- put-down-b
-- stack-a-on-b
-- stack-b-on-a
+The framework includes a classic "gripper" planning problem. This problem involves a robot with grippers that can carry balls between rooms.
 
-The initial state has both blocks on the table and clear, with nothing being held. The goal state is to have block A on block B while keeping block A clear.
+### Domain Definition (gripper_domain.pddl)
+
+```pddl
+(define (domain gripper-strips)
+  (:predicates (room ?r) (ball ?b) (gripper ?g) (at-robby ?r)
+               (at ?b ?r) (free ?g) (carry ?o ?g))
+  (:action move
+   :parameters (?from ?to)
+   :precondition (and (room ?from)
+                      (room ?to)
+                      (at-robby ?from))
+   :effect (and (at-robby ?to)
+                (not (at-robby ?from))))
+  (:action pick
+   :parameters (?obj ?room ?gripper)
+   :precondition (and (ball ?obj)
+                      (room ?room)
+                      (gripper ?gripper)
+                      (at ?obj ?room)
+                      (at-robby ?room)
+                      (free ?gripper))
+   :effect (and (carry ?obj ?gripper)
+                (not (at ?obj ?room))
+                (not (free ?gripper))))
+  (:action drop
+   :parameters (?obj ?room ?gripper)
+   :precondition (and (ball ?obj)
+                      (room ?room)
+                      (gripper ?gripper)
+                      (carry ?obj ?gripper)
+                      (at-robby ?room))
+   :effect (and (at ?obj ?room)
+                (free ?gripper)
+                (not (carry ?obj ?gripper)))))
+```
+
+### Problem Definition (gripper_problem.pddl)
+
+```pddl
+(define (problem strips-gripper2)
+    (:domain gripper-strips)
+    (:objects rooma roomb ball1 ball2 left right)
+    (:init (room rooma)
+           (room roomb)
+           (ball ball1)
+           (ball ball2)
+           (gripper left)
+           (gripper right)
+           (at-robby rooma)
+           (free left)
+           (free right)
+           (at ball1 rooma)
+           (at ball2 rooma))
+    (:goal (at ball1 roomb)))
+```
+
+In this example:
+- We have two rooms (`rooma` and `roomb`) and two balls (`ball1` and `ball2`)
+- The robot starts in `rooma` with both grippers free
+- Both balls start in `rooma`
+- The goal is to move `ball1` to `roomb`
+
+## Other Example Problems
+
+You can define your own planning problems using the PDDL (Planning Domain Definition Language) format. Here are some simple examples:
+
+### Blocks World
+
+```pddl
+(define (domain blocks-world)
+  (:predicates (on ?x ?y) (ontable ?x) (clear ?x) (handempty) (holding ?x))
+  (:action pick-up
+   :parameters (?x)
+   :precondition (and (ontable ?x) (clear ?x) (handempty))
+   :effect (and (not (ontable ?x)) (not (clear ?x)) (not (handempty)) (holding ?x)))
+  (:action put-down
+   :parameters (?x)
+   :precondition (holding ?x)
+   :effect (and (not (holding ?x)) (clear ?x) (handempty) (ontable ?x)))
+  (:action stack
+   :parameters (?x ?y)
+   :precondition (and (holding ?x) (clear ?y))
+   :effect (and (not (holding ?x)) (not (clear ?y)) (clear ?x) (handempty) (on ?x ?y))))
+```
+
+### Simple Robot Navigation
+
+```pddl
+(define (domain robot-navigation)
+  (:predicates (at ?x) (connected ?x ?y))
+  (:action move
+   :parameters (?from ?to)
+   :precondition (and (at ?from) (connected ?from ?to))
+   :effect (and (not (at ?from)) (at ?to))))
+```
 
 ## Implementation Details
 
@@ -105,8 +204,29 @@ The `solve` method in `SATPlanProblem` works by:
 
 - CaDiCaL SAT solver (https://github.com/arminbiere/cadical)
 - CMake
-- C++ compiler with C++11 support
+- C++ compiler with C++17 support
+- Flex and Bison for PDDL parsing
 
 ## License
 
-This project is licensed under the MIT License.
+MIT License
+
+Copyright (c) 2025 SATPlan Framework
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
