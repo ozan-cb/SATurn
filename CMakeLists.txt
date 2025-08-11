@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.14)
-project(satplan)
+project(SATurn)
 
 set(CMAKE_CXX_STANDARD 17)
 
@@ -18,7 +18,7 @@ include_directories(${CMAKE_CURRENT_SOURCE_DIR}/src/pddl)
 include_directories(${CMAKE_CURRENT_BINARY_DIR})  # For generated files
 
 # Create the main executable
-add_executable(satplan main.cpp 
+add_executable(SATurn main.cpp 
     src/proposition.cpp 
     src/action.cpp 
     src/utils.cpp 
@@ -63,6 +63,6 @@ add_executable(solver_test solver_test.cpp
     ${FLEX_PDDLLexer_OUTPUTS})
 
 # Link cadical library to our executables
-target_link_libraries(satplan ${CMAKE_CURRENT_SOURCE_DIR}/cadical/build/libcadical.a)
+target_link_libraries(SATurn ${CMAKE_CURRENT_SOURCE_DIR}/cadical/build/libcadical.a)
 target_link_libraries(test_pddl ${CMAKE_CURRENT_SOURCE_DIR}/cadical/build/libcadical.a)
 target_link_libraries(solver_test ${CMAKE_CURRENT_SOURCE_DIR}/cadical/build/libcadical.a)

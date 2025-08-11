@@ -7,7 +7,7 @@
 #include "src/plan.hpp"
 
 int main() {
-    std::cout << "Testing SATPlan solver functionality with manual domain/problem creation..." << std::endl;
+        std::cout << "Testing SATurn solver functionality with manual domain/problem creation..." << std::endl;
     
     try {
         // Create a simple domain manually
@@ -61,12 +61,12 @@ int main() {
         // Add goal state
         problem->add_goal_state_atom("(at ball1 room2)");
         
-        // Convert PDDL to SATPlan problem
-        std::cout << "Converting to SATPlan problem..." << std::endl;
+        // Convert PDDL to SATurn problem
+        std::cout << "Converting to SATurn problem..." << std::endl;
         auto satplan_problem = pddl::PDDLToSATPlanConverter::convert_to_satplan(domain, problem);
         
         if (!satplan_problem) {
-            std::cerr << "Error: Failed to convert PDDL to SATPlan problem" << std::endl;
+            std::cerr << "Error: Failed to convert PDDL to SATurn problem" << std::endl;
             return 1;
         }
         

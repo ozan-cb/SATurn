@@ -1,6 +1,6 @@
-# SATPlan Framework
+# SATurn
 
-This is a C++ implementation of a SATPlan framework for solving planning problems using SAT solvers.
+This is a C++ implementation of a SAT-based planning framework called SATurn for solving planning problems using SAT solvers.
 
 ## What is a Planning Problem?
 
@@ -38,7 +38,7 @@ To build and run the project:
 
 ```bash
 ./build.sh
-./build/satplan <pddl_file>
+./build/SATurn <pddl_file>
 ```
 
 ## Example Problem: Gripper Domain
@@ -211,7 +211,7 @@ The `solve` method in `SATPlanProblem` works by:
 
 MIT License
 
-Copyright (c) 2025 SATPlan Framework
+Copyright (c) 2025 SATurn
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
