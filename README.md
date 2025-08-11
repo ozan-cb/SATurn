@@ -1,6 +1,6 @@
 # SATurn
 
-This is a C++ implementation of a SAT-based planning framework called SATurn for solving planning problems using SAT solvers.
+This is a C++ implementation of a SAT-based AI planning framework called SATurn for solving planning problems using SAT solvers. SATurn is an automated planner that uses Boolean satisfiability techniques to find sequences of actions that achieve specified goals.
 
 ## What is a Planning Problem?
 
